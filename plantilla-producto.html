@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cuadernos - Catálogo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f6f6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      color: #0077cc;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    /* Sidebar de filtros */
+    aside.filters {
+      flex: 0 0 260px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+
+    aside.filters h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 20px;
+      border-bottom: 2px solid #0077cc;
+      padding-bottom: 6px;
+      font-weight: 700;
+      color: #0077cc;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+
+    .filter-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .filter-group input[type="number"],
+    .filter-group select {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .filter-group input[type="checkbox"] {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Lista de productos */
+    main.products {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.05);
+      overflow: hidden;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product-info {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #0077cc;
+      user-select: none;
+    }
+
+    .product-price {
+      color: #28a745;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      aside.filters {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Cuadernos</h1>
+  <p>Filtra y encuentra el cuaderno ideal según tus preferencias.</p>
+</header>
+
+<div class="container">
+  <aside class="filters">
+    <h2>Filtros</h2>
+
+    <div class="filter-group">
+      <label for="min-price">Precio mínimo</label>
+      <input type="number" id="min-price" placeholder="0" min="0" />
+    </div>
+
+    <div class="filter-group">
+      <label for="max-price">Precio máximo</label>
+      <input type="number" id="max-price" placeholder="9999999" min="0" />
+    </div>
+
+    <div class="filter-group">
+      <label for="brand-select">Marca</label>
+      <select id="brand-select">
+        <option value="">Todas</option>
+        <option value="moleskine">Moleskine</option>
+        <option value="clasico">Clásico</option>
+        <option value="scholar">Scholar</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Color</label>
+      <label><input type="checkbox" class="color-filter" value="negro" /> Negro</label>
+      <label><input type="checkbox" class="color-filter" value="azul" /> Azul</label>
+      <label><input type="checkbox" class="color-filter" value="rojo" /> Rojo</label>
+      <label><input type="checkbox" class="color-filter" value="verde" /> Verde</label>
+    </div>
+  </aside>
+
+  <main class="products" id="product-list">
+    <!-- Productos estáticos para ejemplo -->
+    <article class="product-card" data-price="12000" data-brand="moleskine" data-color="negro">
+      <img class="product-image" src="https://via.placeholder.com/300x160/000000/ffffff?text=Moleskine+Negro" alt="Cuaderno Moleskine Negro" />
+      <div class="product-info">
+        <div class="product-title">Cuaderno Moleskine Negro</div>
+        <div class="product-price">$12.000</div>
+      </div>
+    </article>
+
+    <article class="product-card" data-price="9500" data-brand="clasico" data-color="azul">
+      <img class="product-image" src="https://via.placeholder.com/300x160/0000ff/ffffff?text=Cuaderno+Azul" alt="Cuaderno Clásico Azul" />
+      <div class="product-info">
+        <div class="product-title">Cuaderno Clásico Azul</div>
+        <div class="product-price">$9.500</div>
+      </div>
+    </article>
+
+    <article class="product-card" data-price="13500" data-brand="scholar" data-color="rojo">
+      <img class="product-image" src="https://via.placeholder.com/300x160/ff0000/ffffff?text=Scholar+Rojo" alt="Cuaderno Scholar Rojo" />
+      <div class="product-info">
+        <div class="product-title">Cuaderno Scholar Rojo</div>
+        <div class="product-price">$13.500</div>
+      </div>
+    </article>
+
+    <article class="product-card" data-price="11000" data-brand="moleskine" data-color="verde">
+      <img class="product-image" src="https://via.placeholder.com/300x160/008000/ffffff?text=Moleskine+Verde" alt="Cuaderno Moleskine Verde" />
+      <div class="product-info">
+        <div class="product-title">Cuaderno Moleskine Verde</div>
+        <div class="product-price">$11.000</div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+  // Referencias a inputs y productos
+  const minPriceInput = document.getElementById('min-price');
+  const maxPriceInput = document.getElementById('max-price');
+  const brandSelect = document.getElementById('brand-select');
+  const colorCheckboxes = document.querySelectorAll('.color-filter');
+  const products = document.querySelectorAll('.product-card');
+
+  function filterProducts() {
+    const minPrice = parseInt(minPriceInput.value) || 0;
+    const maxPrice = parseInt(maxPriceInput.value) || Infinity;
+    const selectedBrand = brandSelect.value;
+    const selectedColors = Array.from(colorCheckboxes)
+      .filter(chk => chk.checked)
+      .map(chk => chk.value);
+
+    products.forEach(product => {
+      const price = parseInt(product.dataset.price);
+      const brand = product.dataset.brand.toLowerCase();
+      const color = product.dataset.color.toLowerCase();
+
+      const priceMatch = price >= minPrice && price <= maxPrice;
+      const brandMatch = selectedBrand === "" || selectedBrand === brand;
+      const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
+
+      product.style.display = (priceMatch && brandMatch && colorMatch) ? 'flex' : 'none';
+    });
+  }
+
+  // Event listeners para filtros
+  minPriceInput.addEventListener('input', filterProducts);
+  maxPriceInput.addEventListener('input', filterProducts);
+  brandSelect.addEventListener('change', filterProducts);
+  colorCheckboxes.forEach(chk => chk.addEventListener('change', filterProducts));
+
+  // Aplicar filtro inicial
+  filterProducts();
+</script>
+
+</body>
+</html>

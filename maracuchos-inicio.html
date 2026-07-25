@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Distribuidora De Papelería Los Maracuchos</title>
+    <link rel="stylesheet" href="inicio-style.css" />
+    <script defer src="inicio-script.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo-fondo">
+        <h1>Distribuidora De Papelería Los Maracuchos</h1>
+      </div>
+
+      <nav class="menu">
+        <a href="maracuchos-inicio.html">Inicio</a>
+        <a
+          href="categorias prueba.html"
+          id="linkProductos"
+          style="display: none"
+          >Productos</a
+        >
+        <a href="historia.html" id="linkHistoria" style="display: none"
+          >Nuestra Historia</a
+        >
+        <a href="administrativo.html" id="linkZonaPrivada" style="display: none"
+          >Zona Administrativa</a
+        >
+        <button
+          id="cerrarSesionMenu"
+          style="display: none"
+          class="btn-cerrar-sesion"
+        >
+          Cerrar Sesión
+        </button>
+      </nav>
+    </header>
+
+    <section id="registroLogin" class="registro-login">
+      <div id="loginContainer">
+        <h2>Login</h2>
+        <form id="formLogin">
+          <input type="text" id="loginUsuario" placeholder="Usuario" required />
+          <input
+            type="password"
+            id="loginClave"
+            placeholder="Contraseña"
+            required
+          />
+          <label
+            ><input type="checkbox" id="verLoginClave" /> Ver contraseña</label
+          >
+          <button type="submit" class="btn">Ingresar</button>
+        </form>
+        <p id="mensajeLogin"></p>
+        <p id="mostrarRegistro" class="enlace-cambio">
+          ¿No tienes cuenta? Regístrate aquí
+        </p>
+      </div>
+
+      <div id="registroContainer" style="display: none">
+        <h2>Registro de Usuario</h2>
+        <form id="formRegistro">
+          <input type="text" id="usuario" placeholder="Usuario" required />
+          <input type="password" id="clave" placeholder="Contraseña" required />
+          <label><input type="checkbox" id="verClave" /> Ver contraseña</label>
+          <button type="submit" class="btn">Registrarse</button>
+        </form>
+        <p id="mensajeRegistro"></p>
+        <p id="mostrarLogin" class="enlace-cambio">
+          ¿Ya tienes cuenta? Inicia sesión aquí
+        </p>
+      </div>
+    </section>
+    <!-- 
+
+<section id="zonaPrivada" class="zona-privada" style="display:none;">
+    <h2>Zona Administrativa</h2>
+    <p>Bienvenido Administrador. Aquí puedes gestionar usuarios.</p>
+    
+    <div id="panelUsuarios">
+      <h3>Lista de Usuarios</h3>
+      <ul id="listaUsuarios"></ul>
+  
+      <h3>Creación de Usuarios</h3>
+      <input type="text" id="nuevoUsuario" placeholder="Nombre de usuario">
+      <input type="password" id="nuevaClave" placeholder="Contraseña">
+      <button id="crearUsuario" class="btn">Crear Usuario</button>
+    </div>
+</section> -->
+
+    <section id="conoce" class="conoce" style="text-align: center">
+      <h2><strong>Conócenos</strong></h2>
+      <p style="font-size: 20px">
+        Tenemos como objetivo principal cubrir todas las necesidades de nuestros
+        clientes, brindándoles una atención personalizada y ofreciéndoles los
+        mejores precios del mercado.
+      </p>
+    </section>
+
+    <section id="encuentro" class="encuentro" style="text-align: center">
+      <h2><strong>Encuéntranos</strong></h2>
+
+      <a href="https://maps.app.goo.gl/i1ZuGbCeLY5da9VN8" target="_blank">
+        <img src="images\ubic-GMaps.png" width="523" height="287" /> </a
+      ><br />
+      <img src="images\fachada_local.jpeg" width="640" height="360" />
+
+      <p style="font-size: 20px">
+        Entre Carreras 5 y 6 C. 5, San Juan de Colón 5003, Táchira
+      </p>
+    </section>
+
+    <section id="creditos" class="creditos" style="text-align: center">
+      <h2>Créditos y Contacto</h2>
+      <p>
+        <strong>Créditos:</strong> Jorge Hernández, Rubén Mendoza, Alexka
+        Quevedo, Carlos Fereira, Fanny Castro, José Ángel Gonzalez
+      </p>
+      <p>
+        <strong>La Librería Los Maracuchos</strong> en San Juan de Colón,
+        Táchira
+      </p>
+      <ul>
+        <p><strong>Teléfono:</strong> 0277-2913537</p>
+        <p>
+          <strong>Instagram:</strong>
+          <a href="https://www.instagram.com/losmaracuchos_ca" target="_blank"
+            >@losmaracuchos_ca</a
+          >
+        </p>
+      </ul>
+    </section>
+  </body>
+</html>

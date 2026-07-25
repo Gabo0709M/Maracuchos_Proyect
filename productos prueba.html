@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lista de Productos con Filtros</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f6f6f6;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+      gap: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #fff;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      height: fit-content;
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+
+    .filter-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .filter-group input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .filter-group input[type="checkbox"] {
+      margin-right: 8px;
+    }
+
+    /* Productos */
+    .product-list {
+      flex: 1;
+    }
+
+    /* Cada producto es un enlace que envuelve todo */
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 15px;
+      transition: box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .product-link:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      background-color: #fefefe;
+    }
+
+    .product-link img {
+      width: 150px;
+      height: auto;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .product-details {
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .product-link:hover .product-title {
+      color: #0077cc;
+      text-decoration: underline;
+    }
+
+    .product-description {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      color: #28a745;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* Botones paginación */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .pagination button {
+      background-color: #0077cc;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .pagination button:disabled {
+      background-color: #aaa;
+      cursor: default;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      background-color: #005fa3;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .product-link {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .product-link img {
+        margin-bottom: 15px;
+      }
+
+      .product-details {
+        margin-left: 0;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Productos Destacados</h1>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>Filtros</h2>
+
+    <!-- Rango de precio -->
+    <div class="filter-group">
+      <label for="min-price">Precio mínimo</label>
+      <input type="number" id="min-price" placeholder="0" min="0" />
+
+      <label for="max-price">Precio máximo</label>
+      <input type="number" id="max-price" placeholder="9999999" min="0" />
+    </div>
+
+    <!-- Color -->
+    <div class="filter-group">
+      <label>Color</label>
+      <label><input type="checkbox" class="color-filter" value="negro" /> Negro</label>
+      <label><input type="checkbox" class="color-filter" value="blanco" /> Blanco</label>
+      <label><input type="checkbox" class="color-filter" value="rojo" /> Rojo</label>
+      <label><input type="checkbox" class="color-filter" value="azul" /> Azul</label>
+    </div>
+
+  </aside>
+
+  <section class="product-list" id="product-list">
+
+    <a href="producto1.html" class="product-link" data-price="799000" data-color="negro" >
+      <img src="https://via.placeholder.com/150/000000/ffffff?text=Smartphone" alt="Smartphone XYZ 128GB" />
+      <div class="product-details">
+        <div class="product-title">Smartphone XYZ 128GB</div>
+        <div class="product-description">Pantalla AMOLED de 6.5", Cámara 64MP, batería 5000mAh.</div>
+        <div class="product-price">$799.000</div>
+      </div>
+    </a>
+
+    <a href="producto2.html" class="product-link" data-price="149000" data-color="blanco" >
+      <img src="https://via.placeholder.com/150/ffffff/000000?text=Auriculares" alt="Auriculares Inalámbricos ABC" />
+      <div class="product-details">
+        <div class="product-title">Auriculares Inalámbricos ABC</div>
+        <div class="product-description">Cancelación de ruido, Bluetooth 5.2, hasta 40 horas de batería.</div>
+        <div class="product-price">$149.000</div>
+      </div>
+    </a>
+
+    <a href="producto3.html" class="product-link" data-price="3499000" data-color="rojo" >
+      <img src="https://via.placeholder.com/150/ff0000/ffffff?text=Laptop" alt="Laptop Ultra Rápida" />
+      <div class="product-details">
+        <div class="product-title">Laptop Ultra Rápida</div>
+        <div class="product-description">Intel i7, 16GB RAM, SSD 512GB, ideal para trabajo y estudio.</div>
+        <div class="product-price">$3.499.000</div>
+      </div>
+    </a>
+
+    <a href="producto4.html" class="product-link" data-price="399000" data-color="azul" >
+      <img src="https://via.placeholder.com/150/0000ff/ffffff?text=Tablet" alt="Tablet ABC" />
+      <div class="product-details">
+        <div class="product-title">Tablet ABC</div>
+        <div class="product-description">Pantalla 10", 64GB, ideal para lectura y multimedia.</div>
+        <div class="product-price">$399.000</div>
+      </div>
+    </a>
+
+  </section>
+
+</div>
+
+<!-- Botones de paginación -->
+<div class="pagination">
+  <button id="prevBtn" disabled>Anterior</button>
+  <button id="nextBtn">Siguiente</button>
+</div>
+
+<script>
+  const minPriceInput = document.getElementById('min-price');
+  const maxPriceInput = document.getElementById('max-price');
+  const colorCheckboxes = document.querySelectorAll('.color-filter');
+  const allProducts = Array.from(document.querySelectorAll('.product-link'));
+  const productsContainer = document.getElementById('product-list');
+
+  const productsPerPage = 2;
+  let currentPage = 1;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  // Esta función filtra productos y devuelve solo los que cumplen el filtro
+  function getFilteredProducts() {
+    const minPrice = parseInt(minPriceInput.value) || 0;
+    const maxPrice = parseInt(maxPriceInput.value) || Infinity;
+
+    const selectedColors = Array.from(colorCheckboxes)
+      .filter(chk => chk.checked)
+      .map(chk => chk.value);
+
+    return allProducts.filter(product => {
+      const price = parseInt(product.dataset.price);
+      const color = product.dataset.color.toLowerCase();
+
+      const priceMatch = price >= minPrice && price <= maxPrice;
+      const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
+
+      return priceMatch && colorMatch;
+    });
+  }
+
+  // Muestra los productos de la página actual
+  function showPage(page) {
+    const filteredProducts = getFilteredProducts();
+    const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+
+    if (page < 1) page = 1;
+    if (page > totalPages) page = totalPages;
+
+    currentPage = page;
+
+    // Ocultar todos los productos primero
+    allProducts.forEach(p => p.style.display = 'none');
+
+    // Mostrar sólo los productos correspondientes a la página actual
+    const start = (currentPage - 1) * productsPerPage;
+    const end = start + productsPerPage;
+    filteredProducts.slice(start, end).forEach(p => p.style.display = 'flex');
+
+    // Actualizar estado de botones
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+  }
+
+  function filterAndPaginate() {
+    showPage(1);
+  }
+
+  minPriceInput.addEventListener('input', filterAndPaginate);
+  maxPriceInput.addEventListener('input', filterAndPaginate);
+  colorCheckboxes.forEach(chk => chk.addEventListener('change', filterAndPaginate));
+
+  prevBtn.addEventListener('click', () => {
+    showPage(currentPage - 1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    showPage(currentPage + 1);
+  });
+
+  // Mostrar la primera página al cargar
+  filterAndPaginate();
+
+</script>
+
+</body>
+</html>
